@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Reservation } from '../../models/reservation.model';
 import { Trajet } from '../../models/trajet.model';
 import { PrixPipe } from '../../pipes/prix-pipe';
+import { TelephonePipe } from '../../pipes/telephone-pipe';
 import { placesDisponiblesValidator } from '../../validators/covoit-validators';
 
 /**
@@ -13,7 +14,7 @@ import { placesDisponiblesValidator } from '../../validators/covoit-validators';
  */
 @Component({
   selector: 'app-reservation-item',
-  imports: [DatePipe, PrixPipe, RouterLink, ReactiveFormsModule],
+  imports: [DatePipe, PrixPipe, TelephonePipe, RouterLink, ReactiveFormsModule],
   templateUrl: './reservation-item.html',
 })
 export class ReservationItem implements OnInit {

@@ -10,6 +10,8 @@ export interface Trajet {
   conducteurId: number;
   /** Calculé par l'API à partir des réservations */
   placesRestantes: number;
+  /** Envoyé par l'API uniquement si l'utilisateur est connecté */
+  conducteurTelephone?: string | null;
 }
 
 export type TrajetInput = Pick<Trajet, 'depart' | 'arrivee' | 'dateDepart' | 'places' | 'prix'>;

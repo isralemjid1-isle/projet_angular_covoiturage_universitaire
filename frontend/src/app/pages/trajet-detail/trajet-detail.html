@@ -25,6 +25,20 @@
           <dd>{{ t.prix | prix }} par place</dd>
           <dt>Capacité</dt>
           <dd>{{ t.places }} place(s) au total</dd>
+          <dt>Contact</dt>
+          <dd>
+            @if (!auth.estConnecte()) {
+              <span class="muted">
+                <a routerLink="/login" [queryParams]="{ returnUrl: '/trajets/' + t.id }">Connectez-vous</a>
+                pour voir le numéro du conducteur
+              </span>
+            } @else if (t.conducteurTelephone; as tel) {
+              {{ t.conducteur }} ·
+              <a class="tel" [href]="'tel:' + tel">📞 {{ tel | telephone }}</a>
+            } @else {
+              <span class="muted">Numéro non renseigné</span>
+            }
+          </dd>
         </dl>
 
         @if (peutGerer()) {
@@ -64,7 +78,13 @@
           </form>
         }
         @if (maReservation(); as r) {
-          <p class="info-box">✔ Vous avez déjà réservé {{ r.nombrePlaces }} place(s) sur ce trajet.</p>
+          <p class="info-box">
+            ✔ Vous avez déjà réservé {{ r.nombrePlaces }} place(s) sur ce trajet.
+            @if (r.conducteurTelephone; as tel) {
+              <br />Contactez le conducteur :
+              <a class="tel" [href]="'tel:' + tel">📞 {{ tel | telephone }}</a>
+            }
+          </p>
         }
       </aside>
     </div>

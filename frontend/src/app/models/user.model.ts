@@ -4,6 +4,8 @@ export interface User {
   id: number;
   nom: string;
   email: string;
+  /** 8 chiffres, ex. "22123456" */
+  telephone: string;
   role: Role;
 }
 
@@ -19,4 +21,5 @@ export interface LoginInput {
 
 export interface RegisterInput extends LoginInput {
   nom: string;
+  telephone: string;
 }

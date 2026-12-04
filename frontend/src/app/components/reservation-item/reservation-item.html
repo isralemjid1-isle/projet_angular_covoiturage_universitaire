@@ -6,12 +6,19 @@
       </a>
       <div class="muted">
         {{ t.dateDepart | date: 'EEEE d MMMM, HH:mm' }} · conducteur : {{ t.conducteur }}
+        @if (reservation().conducteurTelephone; as tel) {
+          · <a class="tel" [href]="'tel:' + tel">📞 {{ tel | telephone }}</a>
+        }
       </div>
     } @else {
       <span class="reservation-titre">Trajet #{{ reservation().trajetId }}</span>
     }
     <div class="muted small">
-      Passager : {{ reservation().passager }} · réservé le
+      Passager : {{ reservation().passager }}
+      @if (reservation().passagerTelephone; as tel) {
+        (<a class="tel" [href]="'tel:' + tel">📞 {{ tel | telephone }}</a>)
+      }
+      · réservé le
       {{ reservation().dateReservation | date: 'dd/MM/yyyy HH:mm' }}
     </div>
   </div>

@@ -2,6 +2,7 @@ import * as users from '../data/users.data.js';
 import { signerToken } from '../middleware/auth.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TELEPHONE_REGEX = /^\d{8}$/;
 
 const reponseAuth = (user) => ({ token: signerToken(user), user: users.publicUser(user) });
 
@@ -18,13 +19,16 @@ export const login = (req, res) => {
 };
 
 export const register = (req, res) => {
-  const { nom, email, motDePasse } = req.body;
+  const { nom, email, telephone, motDePasse } = req.body;
   const erreurs = [];
   if (!nom || typeof nom !== 'string' || nom.trim().length < 2) {
     erreurs.push('nom doit contenir au moins 2 caractères');
   }
   if (!email || !EMAIL_REGEX.test(email)) {
     erreurs.push('email invalide');
+  }
+  if (typeof telephone !== 'string' || !TELEPHONE_REGEX.test(telephone)) {
+    erreurs.push('telephone doit contenir exactement 8 chiffres');
   }
   if (!motDePasse || typeof motDePasse !== 'string' || motDePasse.length < 6) {
     erreurs.push('motDePasse doit contenir au moins 6 caractères');
@@ -35,7 +39,7 @@ export const register = (req, res) => {
   if (users.findByEmail(email)) {
     return res.status(409).json({ message: 'Un compte existe déjà avec cet email' });
   }
-  const user = users.create({ nom: nom.trim(), email, motDePasse });
+  const user = users.create({ nom: nom.trim(), email, telephone, motDePasse });
   res.status(201).json(reponseAuth(user));
 };
 

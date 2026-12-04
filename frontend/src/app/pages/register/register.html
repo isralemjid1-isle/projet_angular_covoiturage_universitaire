@@ -13,6 +13,18 @@
         <app-field-error [control]="form.controls.email" />
       </label>
       <label class="champ">
+        <span>Téléphone</span>
+        <input
+          type="tel"
+          formControlName="telephone"
+          autocomplete="tel-national"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="ex. 22123456"
+        />
+        <app-field-error [control]="form.controls.telephone" />
+      </label>
+      <label class="champ">
         <span>Mot de passe</span>
         <input type="password" formControlName="motDePasse" autocomplete="new-password" />
         <app-field-error [control]="form.controls.motDePasse" />

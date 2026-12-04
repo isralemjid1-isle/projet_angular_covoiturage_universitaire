@@ -1,5 +1,6 @@
 import * as data from '../data/trajets.data.js';
 import * as reservationsData from '../data/reservations.data.js';
+import * as usersData from '../data/users.data.js';
 import { peutModifier } from '../middleware/auth.js';
 
 function valider(body) {
@@ -29,10 +30,15 @@ function valider(body) {
   return erreurs;
 }
 
-/** Ajoute le nombre de places restantes calculé à partir des réservations. */
-const avecPlacesRestantes = (trajet) => ({
+/**
+ * Ajoute les champs calculés d'un trajet :
+ * - placesRestantes, à partir des réservations ;
+ * - conducteurTelephone, uniquement si l'utilisateur est connecté (le numéro n'est pas public).
+ */
+const enrichir = (req) => (trajet) => ({
   ...trajet,
   placesRestantes: Math.max(0, trajet.places - reservationsData.placesReservees(trajet.id)),
+  ...(req.user && { conducteurTelephone: usersData.telephoneDe(trajet.conducteurId) }),
 });
 
 export const getAll = (req, res) => {
@@ -46,7 +52,7 @@ export const getAll = (req, res) => {
       t.arrivee.toLowerCase().includes(String(arrivee).toLowerCase()),
     );
   }
-  res.json(trajets.map(avecPlacesRestantes));
+  res.json(trajets.map(enrichir(req)));
 };
 
 export const getOne = (req, res) => {
@@ -54,7 +60,7 @@ export const getOne = (req, res) => {
   if (!trajet) {
     return res.status(404).json({ message: 'Trajet introuvable' });
   }
-  res.json(avecPlacesRestantes(trajet));
+  res.json(enrichir(req)(trajet));
 };
 
 export const createTrajet = (req, res) => {
@@ -72,7 +78,7 @@ export const createTrajet = (req, res) => {
     conducteur: req.user.nom,
     conducteurId: req.user.id,
   });
-  res.status(201).json(avecPlacesRestantes(trajet));
+  res.status(201).json(enrichir(req)(trajet));
 };
 
 export const updateTrajet = (req, res) => {
@@ -102,7 +108,7 @@ export const updateTrajet = (req, res) => {
     places,
     prix,
   });
-  res.json(avecPlacesRestantes(trajet));
+  res.json(enrichir(req)(trajet));
 };
 
 export const deleteTrajet = (req, res) => {

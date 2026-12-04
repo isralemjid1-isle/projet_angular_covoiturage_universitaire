@@ -7,6 +7,7 @@ import { NotificationService } from '../../services/notification.service';
 import {
   emailUniversitaireValidator,
   motsDePasseIdentiquesValidator,
+  telephoneValidator,
 } from '../../validators/covoit-validators';
 
 @Component({
@@ -26,6 +27,7 @@ export class Register {
     {
       nom: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(40)]],
       email: ['', [Validators.required, Validators.email, emailUniversitaireValidator()]],
+      telephone: ['', [Validators.required, telephoneValidator()]],
       motDePasse: ['', [Validators.required, Validators.minLength(6)]],
       confirmation: ['', [Validators.required]],
     },
@@ -37,9 +39,10 @@ export class Register {
       this.form.markAllAsTouched();
       return;
     }
-    const { nom, email, motDePasse } = this.form.getRawValue();
+    const { nom, email, telephone, motDePasse } = this.form.getRawValue();
     this.envoi.set(true);
-    this.auth.register({ nom: nom.trim(), email, motDePasse }).subscribe({
+    this.auth
+      .register({ nom: nom.trim(), email, telephone: telephone.replace(/\s/g, ''), motDePasse }).subscribe({
       next: ({ user }) => {
         this.notifications.succes(`Compte créé, bienvenue ${user.nom} !`);
         this.router.navigate(['/trajets']);

@@ -11,6 +11,7 @@ const MESSAGES: Record<string, (e: any) => string> = {
   dateFuture: () => 'La date doit être dans le futur',
   dateInvalide: () => 'Date invalide',
   placesInsuffisantes: (e) => `Il ne reste que ${e.max} place(s)`,
+  telephone: () => 'Le numéro doit contenir exactement 8 chiffres',
   emailUniversitaire: () => 'Utilisez votre email universitaire (ex. nom@univ.tn)',
 };
 

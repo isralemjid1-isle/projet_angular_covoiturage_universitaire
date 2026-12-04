@@ -14,7 +14,7 @@ describe('AuthService', () => {
 
   const reponse: AuthResponse = {
     token: fauxToken(Math.floor(Date.now() / 1000) + 3600),
-    user: { id: 1, nom: 'Admin', email: 'admin@univ.tn', role: 'admin' },
+    user: { id: 1, nom: 'Admin', email: 'admin@univ.tn', telephone: '71000000', role: 'admin' },
   };
 
   beforeEach(() => {

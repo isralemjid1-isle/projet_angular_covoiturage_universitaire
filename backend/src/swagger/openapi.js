@@ -106,7 +106,8 @@ const openapi = {
       post: {
         tags: ['Authentification'],
         summary: 'Créer un compte étudiant',
-        description: "Crée un compte avec le rôle `etudiant` et retourne directement un token.",
+        description:
+          "Crée un compte avec le rôle `etudiant` et retourne directement un token. Le téléphone doit contenir exactement 8 chiffres.",
         requestBody: corps('#/components/schemas/RegisterInput'),
         responses: {
           201: { description: 'Compte créé', content: json('#/components/schemas/AuthReponse') },
@@ -132,7 +133,9 @@ const openapi = {
         tags: ['Trajets'],
         summary: 'Lister les trajets',
         description:
-          'Retourne la liste de tous les trajets (public), avec le nombre de places restantes. Filtrage optionnel par ville.',
+          'Retourne la liste de tous les trajets (public), avec le nombre de places restantes. Filtrage optionnel par ville. ' +
+          'Avec un token valide, chaque trajet contient aussi le téléphone du conducteur.',
+        security: [{}, { bearerAuth: [] }],
         parameters: [
           {
             name: 'depart',
@@ -178,7 +181,9 @@ const openapi = {
       get: {
         tags: ['Trajets'],
         summary: 'Obtenir un trajet',
-        description: 'Retourne un trajet à partir de son identifiant (public).',
+        description:
+          'Retourne un trajet à partir de son identifiant (public). Avec un token valide, le téléphone du conducteur est inclus.',
+        security: [{}, { bearerAuth: [] }],
         parameters: [idParam('du trajet')],
         responses: {
           200: { description: 'Le trajet demandé', content: json('#/components/schemas/Trajet') },
@@ -317,6 +322,7 @@ const openapi = {
           id: { type: 'integer', example: 2 },
           nom: { type: 'string', example: 'Sarra' },
           email: { type: 'string', format: 'email', example: 'sarra@univ.tn' },
+          telephone: { type: 'string', pattern: '^[0-9]{8}$', example: '22123456', description: 'Exactement 8 chiffres' },
           role: { type: 'string', enum: ['etudiant', 'admin'], example: 'etudiant' },
         },
       },
@@ -330,10 +336,11 @@ const openapi = {
       },
       RegisterInput: {
         type: 'object',
-        required: ['nom', 'email', 'motDePasse'],
+        required: ['nom', 'email', 'telephone', 'motDePasse'],
         properties: {
           nom: { type: 'string', minLength: 2, example: 'Ines' },
           email: { type: 'string', format: 'email', example: 'ines@univ.tn' },
+          telephone: { type: 'string', pattern: '^[0-9]{8}$', example: '50123456', description: 'Exactement 8 chiffres' },
           motDePasse: { type: 'string', minLength: 6, example: 'ines123' },
         },
       },
@@ -352,6 +359,12 @@ const openapi = {
           conducteur: { type: 'string', example: 'Sarra' },
           conducteurId: { type: 'integer', example: 2 },
           placesRestantes: { type: 'integer', example: 2, description: 'Calculé à partir des réservations' },
+          conducteurTelephone: {
+            type: 'string',
+            nullable: true,
+            example: '22123456',
+            description: 'Téléphone du conducteur. Présent uniquement si la requête porte un token valide.',
+          },
         },
       },
       TrajetInput: {
@@ -367,6 +380,18 @@ const openapi = {
           passager: { type: 'string', example: 'Mehdi' },
           passagerId: { type: 'integer', example: 5 },
           nombrePlaces: { type: 'integer', minimum: 1, example: 1 },
+          passagerTelephone: {
+            type: 'string',
+            nullable: true,
+            example: '29876543',
+            description: 'Téléphone du passager (visible par le conducteur)',
+          },
+          conducteurTelephone: {
+            type: 'string',
+            nullable: true,
+            example: '22123456',
+            description: 'Téléphone du conducteur (visible par le passager)',
+          },
           dateReservation: {
             type: 'string',
             format: 'date-time',

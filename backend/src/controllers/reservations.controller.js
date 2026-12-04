@@ -1,6 +1,18 @@
 import * as data from '../data/reservations.data.js';
 import * as trajetsData from '../data/trajets.data.js';
+import * as usersData from '../data/users.data.js';
 import { peutModifier } from '../middleware/auth.js';
+
+/**
+ * Ajoute les numéros de téléphone utiles à une réservation :
+ * le passager voit celui du conducteur, le conducteur celui du passager.
+ * (Les réservations ne sont visibles que par le passager, le conducteur et les admins.)
+ */
+const avecTelephones = (r) => ({
+  ...r,
+  passagerTelephone: usersData.telephoneDe(r.passagerId),
+  conducteurTelephone: usersData.telephoneDe(trajetsData.findById(r.trajetId)?.conducteurId),
+});
 
 function valider(body) {
   const erreurs = [];
@@ -51,7 +63,7 @@ export const getAll = (req, res) => {
   if (req.query.trajetId) {
     reservations = reservations.filter((r) => r.trajetId === Number(req.query.trajetId));
   }
-  res.json(reservations);
+  res.json(reservations.map(avecTelephones));
 };
 
 export const getOne = (req, res) => {
@@ -66,7 +78,7 @@ export const getOne = (req, res) => {
   ) {
     return res.status(403).json({ message: 'Accès refusé' });
   }
-  res.json(reservation);
+  res.json(avecTelephones(reservation));
 };
 
 export const createReservation = (req, res) => {
@@ -85,7 +97,7 @@ export const createReservation = (req, res) => {
     passagerId: req.user.id,
     nombrePlaces,
   });
-  res.status(201).json(reservation);
+  res.status(201).json(avecTelephones(reservation));
 };
 
 export const updateReservation = (req, res) => {
@@ -106,7 +118,7 @@ export const updateReservation = (req, res) => {
     return res.status(probleme.status).json({ message: probleme.message });
   }
   const { trajetId, nombrePlaces } = req.body;
-  res.json(data.update(id, { trajetId, nombrePlaces }));
+  res.json(avecTelephones(data.update(id, { trajetId, nombrePlaces })));
 };
 
 export const deleteReservation = (req, res) => {

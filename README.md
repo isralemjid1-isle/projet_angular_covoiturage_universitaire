@@ -35,13 +35,15 @@ Arrêt : `docker compose down`
 
 ### Comptes de démonstration
 
-| Rôle       | Email             | Mot de passe |
-| ---------- | ----------------- | ------------ |
-| Admin      | `admin@univ.tn`   | `admin123`   |
-| Conductrice| `sarra@univ.tn`   | `sarra123`   |
-| Passager   | `mehdi@univ.tn`   | `mehdi123`   |
+| Rôle        | Email             | Mot de passe | Téléphone  |
+| ----------- | ----------------- | ------------ | ---------- |
+| Admin       | `admin@univ.tn`   | `admin123`   | 71 000 000 |
+| Conductrice | `sarra@univ.tn`   | `sarra123`   | 22 123 456 |
+| Passager    | `mehdi@univ.tn`   | `mehdi123`   | 29 876 543 |
+| Conducteur  | `ahmed@univ.tn`   | `ahmed123`   | 98 765 432 |
+| Conductrice | `yasmine@univ.tn` | `yasmine123` | 55 443 322 |
 
-(`ahmed@univ.tn` / `ahmed123` et `yasmine@univ.tn` / `yasmine123` existent aussi.)
+Le numéro de téléphone (8 chiffres) est demandé à l'inscription. Dans une réservation, le passager voit le numéro du conducteur et le conducteur voit celui du passager.
 
 > Les données sont stockées **en mémoire** dans l'API : elles sont réinitialisées à chaque redémarrage du conteneur.
 

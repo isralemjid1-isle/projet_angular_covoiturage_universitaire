@@ -15,6 +15,8 @@ describe('ReservationItem', () => {
     passagerId: 5,
     nombrePlaces: 1,
     dateReservation: '2026-12-01T10:00:00.000Z',
+    passagerTelephone: '29876543',
+    conducteurTelephone: '22123456',
   };
   const trajet: Trajet = {
     id: 1,
@@ -43,6 +45,12 @@ describe('ReservationItem', () => {
   it('affiche le trajet et le prix total', () => {
     expect(element.textContent).toContain('FST → Ariana');
     expect(element.textContent).toContain('4,000 DT');
+  });
+
+  it('affiche les numéros du conducteur et du passager avec un lien tel:', () => {
+    const liens = Array.from(element.querySelectorAll<HTMLAnchorElement>('a.tel'));
+    expect(liens.map((a) => a.textContent?.trim())).toEqual(['📞 22 123 456', '📞 29 876 543']);
+    expect(liens[0].getAttribute('href')).toBe('tel:22123456');
   });
 
   it('émet (annuler) avec la réservation', () => {

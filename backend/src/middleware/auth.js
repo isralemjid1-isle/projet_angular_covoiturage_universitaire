@@ -32,6 +32,25 @@ export const authentifier = (req, res, next) => {
   next();
 };
 
+/**
+ * Authentification facultative (routes publiques) : si un token valide est fourni,
+ * req.user est renseigné ; sinon la requête continue en visiteur, sans erreur.
+ */
+export const authentifierOptionnel = (req, res, next) => {
+  const [type, token] = (req.headers.authorization || '').split(' ');
+  if (type !== 'Bearer' || !token) return next();
+  try {
+    const payload = jwt.verify(token, JWT_SECRET);
+    const user = users.findById(payload.sub);
+    if (user && user.email === payload.email) {
+      req.user = { id: user.id, nom: user.nom, email: user.email, role: user.role };
+    }
+  } catch {
+    // token invalide ou expiré : on continue comme un visiteur
+  }
+  next();
+};
+
 /** Exige l'un des rôles donnés (à placer après authentifier). */
 export const autoriser =
   (...roles) =>

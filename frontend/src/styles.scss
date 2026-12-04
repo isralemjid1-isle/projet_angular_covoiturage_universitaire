@@ -546,6 +546,12 @@ input[type='checkbox'] {
   flex: 1 1 260px;
 }
 
+.tel {
+  white-space: nowrap;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .reservation-titre {
   font-weight: 700;
   text-decoration: none;

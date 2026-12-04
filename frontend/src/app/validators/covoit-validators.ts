@@ -51,3 +51,12 @@ export function emailUniversitaireValidator(): ValidatorFn {
     return domaine.includes('univ') || domaine.endsWith('.tn') ? null : { emailUniversitaire: true };
   };
 }
+
+/** Numéro de téléphone tunisien : exactement 8 chiffres (les espaces sont ignorés). */
+export function telephoneValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const valeur = String(control.value ?? '').replace(/\s/g, '');
+    if (!valeur) return null; // "required" s'en charge
+    return /^[0-9]{8}$/.test(valeur) ? null : { telephone: true };
+  };
+}

@@ -4,6 +4,7 @@ import {
   emailUniversitaireValidator,
   motsDePasseIdentiquesValidator,
   placesDisponiblesValidator,
+  telephoneValidator,
   villesDifferentesValidator,
 } from './covoit-validators';
 
@@ -41,6 +42,17 @@ describe('Validateurs personnalisés', () => {
       { validators: motsDePasseIdentiquesValidator() },
     );
     expect(groupe.hasError('motsDePasseDifferents')).toBe(true);
+  });
+
+  it('telephoneValidator exige exactement 8 chiffres', () => {
+    const v = telephoneValidator();
+    expect(v(new FormControl('22123456'))).toBeNull();
+    expect(v(new FormControl('22 123 456'))).toBeNull();
+    expect(v(new FormControl(''))).toBeNull();
+    expect(v(new FormControl('2212345'))).toEqual({ telephone: true });
+    expect(v(new FormControl('221234567'))).toEqual({ telephone: true });
+    expect(v(new FormControl('22-12-34-56'))).toEqual({ telephone: true });
+    expect(v(new FormControl('abcdefgh'))).toEqual({ telephone: true });
   });
 
   it('emailUniversitaireValidator', () => {

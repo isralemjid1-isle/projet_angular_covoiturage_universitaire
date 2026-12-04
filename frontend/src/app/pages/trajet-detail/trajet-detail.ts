@@ -9,6 +9,7 @@ import { Reservation } from '../../models/reservation.model';
 import { DateRelativePipe } from '../../pipes/date-relative-pipe';
 import { PlacesPipe } from '../../pipes/places-pipe';
 import { PrixPipe } from '../../pipes/prix-pipe';
+import { TelephonePipe } from '../../pipes/telephone-pipe';
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
 import { ReservationService } from '../../services/reservation.service';
@@ -22,6 +23,7 @@ import { placesDisponiblesValidator } from '../../validators/covoit-validators';
     RouterLink,
     DatePipe,
     PrixPipe,
+    TelephonePipe,
     PlacesPipe,
     DateRelativePipe,
     StatutPlaces,
