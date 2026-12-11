@@ -11,7 +11,7 @@ import { NotificationService } from '../../services/notification.service';
           <button type="button" aria-label="Fermer" (click)="notifications.fermer(n.id)">×</button>
         </div>
       }
-    </div>
+    </div>  <!-- affiche les msg "reservation confirme" ou "erreur " -->
   `,
 })
 export class Toasts {

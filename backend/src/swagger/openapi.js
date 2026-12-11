@@ -1,3 +1,5 @@
+//http://localhost:5000/swagger
+// docker compose up --build
 const json = (ref) => ({ 'application/json': { schema: { $ref: ref } } });
 
 const corps = (ref) => ({ required: true, content: json(ref) });
